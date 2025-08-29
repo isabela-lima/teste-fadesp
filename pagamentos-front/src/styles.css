@@ -1,0 +1,35 @@
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: Roboto, 'Helvetica Neue', sans-serif;
+}
+
+.custom-dialog-shape {
+  --mat-dialog-container-shape: 28px;
+  --mat-dialog-container-elevation-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.mat-mdc-snack-bar-container.success-snackbar .mdc-snackbar__surface {
+  background-color: #b7efc7;
+  color: #000;
+}
+
+.mat-mdc-snack-bar-container.success-snackbar .mat-mdc-button.mat-mdc-snack-bar-action {
+  color: #000;
+}
+
+.mat-mdc-snack-bar-container.error-snackbar .mdc-snackbar__surface {
+  background-color: #fadcdf;
+  color: #000;
+}
+
+.mat-mdc-snack-bar-container.error-snackbar .mat-mdc-button.mat-mdc-snack-bar-action {
+  color: #000;
+}
+
+.custom-dialog-shape .mat-mdc-dialog-surface.mdc-dialog__surface {
+  border-radius: 16px !important;
+}

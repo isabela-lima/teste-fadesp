@@ -1,0 +1,22 @@
+.main-container {
+  max-width: 1200px;
+
+  margin: 0 auto;
+
+  padding: 24px;
+}
+
+:host ::ng-deep .mat-mdc-paginator-container {
+  display: flex;
+  justify-content: space-between;
+}
+
+.custom-dialog-shape {
+  --mat-dialog-container-shape: 28px;
+  --mat-dialog-container-elevation-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.mat-mdc-dialog-surface {
+  border-radius: 28px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}

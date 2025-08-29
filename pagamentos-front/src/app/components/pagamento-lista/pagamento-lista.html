@@ -1,0 +1,122 @@
+<h2>Lista de Pagamentos</h2>
+
+<div class="table-header">
+  <div class="table-inputs">
+    <mat-form-field appearance="outline">
+      <mat-label>Busca por identificação...</mat-label>
+      <input matInput (keyup)="aplicarFiltroTexto($event)" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Status</mat-label>
+      <mat-select (selectionChange)="aplicarFiltroStatus($event.value)">
+        <mat-option [value]="null">Todos</mat-option>
+        <mat-option value="PROCESSADO_SUCESSO">Processado com Sucesso</mat-option>
+        <mat-option value="PENDENTE_PROCESSAMENTO">Pendente</mat-option>
+        <mat-option value="PROCESSADO_FALHA">Com Falha</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+  <button mat-button="outlined" (click)="abrirModalNovoPagamento()" class="novo-pagamento-button">
+    <mat-icon fontSet="material-icons-outlined">description</mat-icon>
+    Novo Pagamento
+  </button>
+</div>
+
+<div class="table-container">
+  @if (isLoading) {
+  <div class="loading-spinner">
+    <mat-spinner></mat-spinner>
+  </div>
+  } @else {
+  <table mat-table [dataSource]="dataSource">
+    <ng-container matColumnDef="cpfCnpj">
+      <th mat-header-cell *matHeaderCellDef>CPF/CNPJ</th>
+      <td mat-cell *matCellDef="let pagamento">{{ pagamento.cpfCnpj }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="metodoPagamento">
+      <th mat-header-cell *matHeaderCellDef>Método de Pagamento</th>
+      <td mat-cell *matCellDef="let pagamento">
+        {{ formatarMetodoPagamento(pagamento.metodoPagamento) }}
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="valor">
+      <th mat-header-cell *matHeaderCellDef>Valor</th>
+      <td mat-cell *matCellDef="let pagamento">{{ pagamento.valor | currency : 'BRL' }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="status">
+      <th mat-header-cell *matHeaderCellDef>Status</th>
+      <td mat-cell *matCellDef="let pagamento" class="status-column">
+        <span
+          class="status-pill"
+          [ngClass]="{
+            'status-sucesso': pagamento.status === 'PROCESSADO_SUCESSO',
+            'status-falha': pagamento.status === 'PROCESSADO_FALHA',
+            'status-pendente': pagamento.status === 'PENDENTE_PROCESSAMENTO'
+          }"
+        >
+          {{ formatarStatus(pagamento.status) }}
+        </span>
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="acoes">
+      <th mat-header-cell *matHeaderCellDef>Ações</th>
+      <td mat-cell *matCellDef="let pagamento" class="action-buttons-cell">
+        <button
+          matButton="filled"
+          class="action-button"
+          [ngClass]="{
+            'action-button-raised': pagamento.status === 'PROCESSADO_FALHA',
+            'action-button-stroked': pagamento.status !== 'PROCESSADO_FALHA'
+          }"
+          (click)="inativarPagamento(pagamento)"
+          [disabled]="
+            pagamento.status === 'PROCESSADO_SUCESSO' ||
+            pagamento.status === 'PENDENTE_PROCESSAMENTO'
+          "
+        >
+          Inativar
+        </button>
+
+        <button
+          matButton="outlined"
+          class="action-button"
+          [ngClass]="{
+            'action-button-raised': pagamento.status === 'PENDENTE_PROCESSAMENTO',
+            'action-button-stroked': pagamento.status !== 'PENDENTE_PROCESSAMENTO'
+          }"
+          (click)="processarPagamento(pagamento)"
+          [disabled]="
+            pagamento.status === 'PROCESSADO_SUCESSO' || pagamento.status === 'PROCESSADO_FALHA'
+          "
+        >
+          Processar
+        </button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+    <tr class="mat-row" *matNoDataRow>
+      <td class="mat-cell" [attr.colspan]="displayedColumns.length">
+        Nenhum pagamento encontrado.
+      </td>
+    </tr>
+  </table>
+
+  <mat-paginator
+    #paginator
+    (page)="onPageChange($event)"
+    [length]="totalPagamentos"
+    [pageSize]="currentPageSize"
+    [pageIndex]="currentPageIndex"
+    [pageSizeOptions]="[5, 10, 25, 100]"
+    showFirstLastButtons
+  ></mat-paginator>
+  }
+</div>

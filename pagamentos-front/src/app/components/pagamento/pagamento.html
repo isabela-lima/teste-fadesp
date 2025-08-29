@@ -1,0 +1,72 @@
+<div class="dialog-header">
+  <div class="title-group">
+    <mat-icon>info_outline</mat-icon>
+    <h2>Novo Pagamento</h2>
+  </div>
+  <button mat-icon-button (click)="cancelDialog()">
+    <mat-icon>close</mat-icon>
+  </button>
+</div>
+
+<mat-divider></mat-divider>
+
+<mat-dialog-content>
+  <form [formGroup]="pagamentoForm">
+    <div class="form-grid">
+      <mat-form-field appearance="outline">
+        <mat-label>CPF/CNPJ</mat-label>
+        <input matInput formControlName="cpfCnpj" />
+        @if (pagamentoForm.get('cpfCnpj')?.hasError('required')) {
+        <mat-error>Este campo é obrigatório.</mat-error>
+        } @if (pagamentoForm.get('cpfCnpj')?.hasError('pattern')) {
+        <mat-error>CPF (11 dígitos) ou CNPJ (14 dígitos) inválido.</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Método de pagamento</mat-label>
+        <mat-select formControlName="metodoPagamento">
+          <mat-option value="PIX">Pix</mat-option>
+          <mat-option value="BOLETO">Boleto</mat-option>
+          <mat-option value="CARTAO_CREDITO">Cartão de Crédito</mat-option>
+          <mat-option value="CARTAO_DEBITO">Cartão de Débito</mat-option>
+        </mat-select>
+        @if (pagamentoForm.get('metodoPagamento')?.hasError('required')) {
+        <mat-error>Este campo é obrigatório.</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Número do Cartão</mat-label>
+        <input matInput formControlName="numeroCartao" />
+        @if (pagamentoForm.get('numeroCartao')?.hasError('required')) {
+        <mat-error>Número do cartão é obrigatório.</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Valor</mat-label>
+        <input matInput formControlName="valor" type="number" placeholder="0,00" />
+        @if (pagamentoForm.get('valor')?.hasError('required')) {
+        <mat-error>Este campo é obrigatório.</mat-error>
+        } @if (pagamentoForm.get('valor')?.hasError('min')) {
+        <mat-error>O valor deve ser maior que zero.</mat-error>
+        }
+      </mat-form-field>
+    </div>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="start">
+  <button
+    matButton="filled"
+    color="primary"
+    [disabled]="pagamentoForm.invalid"
+    (click)="salvarPagamento()"
+    type="button"
+    class="save-button"
+  >
+    <mat-icon>save</mat-icon>
+    Salvar Pagamento
+  </button>
+</mat-dialog-actions>

@@ -51,7 +51,7 @@ services:
     build: ./pagamentos-front
     container_name: pagamentos-frontend
     ports:
-      - '4200:80'
+      - '4201:80'
     depends_on:
       - backend
 

@@ -3,6 +3,8 @@ package com.pagamentos.api.pagamento;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -37,11 +39,12 @@ public class PagamentoController {
     }
 
     @GetMapping
-    public List<Pagamento> listarPagamentos(
+    public Page<Pagamento> listarPagamentos(
             @RequestParam(required = false) String cpfCnpj,
             @RequestParam(required = false) StatusPagamento status,
-            @RequestParam(required = false) String idPagamento) {
-        return pagamentoService.listar(cpfCnpj, status, idPagamento);
+            @RequestParam(required = false) String idPagamento,
+            Pageable pageable) {
+        return pagamentoService.listar(cpfCnpj, status, idPagamento, pageable);
     }
 
     @DeleteMapping("/{id}")
@@ -57,9 +60,7 @@ public class PagamentoController {
     @PostMapping("/simular-processamento")
     public void simularProcessamento(@RequestBody AtualizarStatusDTO dto) throws Exception {
         ObjectMapper objectMapper = new ObjectMapper();
-
         String mensagem = objectMapper.writeValueAsString(dto);
-
         kafkaProducerService.enviarMensagemDeAtualizacao(mensagem);
     }
 

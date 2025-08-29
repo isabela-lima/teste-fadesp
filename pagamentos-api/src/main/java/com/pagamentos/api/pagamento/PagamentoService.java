@@ -3,6 +3,8 @@ package com.pagamentos.api.pagamento;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.stereotype.Service;
@@ -31,7 +33,7 @@ public class PagamentoService {
         return pagamentoRepository.save(pagamento);
     }
 
-    public List<Pagamento> listar(String cpfCnpj, StatusPagamento status, String idPagamento) {
+    public Page<Pagamento> listar(String cpfCnpj, StatusPagamento status, String idPagamento, Pageable pageable) {
         Specification<Pagamento> spec = Specification.unrestricted();
 
         if (cpfCnpj != null && !cpfCnpj.isEmpty()) {
@@ -48,7 +50,7 @@ public class PagamentoService {
                     Long.parseLong(idPagamento)));
         }
 
-        return pagamentoRepository.findAll(spec);
+        return pagamentoRepository.findAll(spec, pageable);
     }
 
     @Transactional
@@ -61,8 +63,7 @@ public class PagamentoService {
         }
 
         pagamento.setAtivo(false);
-        pagamentoRepository.save(pagamento);
-        return pagamento;
+        return pagamentoRepository.save(pagamento);
     }
 
     @Transactional
@@ -87,9 +88,12 @@ public class PagamentoService {
     public void consumirMensagemDeAtualizacao(String mensagem) throws Exception {
         System.out.println("Mensagem recebida do Kafka: " + mensagem);
 
-        ObjectMapper objectMapper = new ObjectMapper();
-        AtualizarStatusDTO dto = objectMapper.readValue(mensagem, AtualizarStatusDTO.class);
-        atualizarStatus(dto);
+        try {
+            ObjectMapper objectMapper = new ObjectMapper();
+            AtualizarStatusDTO dto = objectMapper.readValue(mensagem, AtualizarStatusDTO.class);
+            atualizarStatus(dto);
+        } catch (Exception e) {
+            System.err.println("Erro ao processar mensagem do Kafka: " + e.getMessage());
+        }
     }
-
 }

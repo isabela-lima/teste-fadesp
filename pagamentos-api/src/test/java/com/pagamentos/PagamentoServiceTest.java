@@ -15,6 +15,8 @@ import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
 
 import com.pagamentos.api.pagamento.Pagamento;
@@ -67,7 +69,7 @@ public class PagamentoServiceTest {
     verify(pagamentoRepository, times(1)).save(any(Pagamento.class));
   }
 
-  @SuppressWarnings("unchecked")
+@SuppressWarnings("unchecked")
   @Test
   public void testListarPagamentos() {
     Pagamento pagamento1 = new Pagamento();
@@ -87,14 +89,18 @@ public class PagamentoServiceTest {
     pagamento2.setStatus(StatusPagamento.PENDENTE_PROCESSAMENTO);
 
     List<Pagamento> pagamentos = List.of(pagamento1, pagamento2);
+    org.springframework.data.domain.PageImpl<Pagamento> pageResult = new org.springframework.data.domain.PageImpl<>(pagamentos);
 
-    when(pagamentoRepository.findAll(any(Specification.class))).thenReturn(pagamentos);
+    when(pagamentoRepository.findAll(any(Specification.class), any(org.springframework.data.domain.Pageable.class)))
+        .thenReturn(pageResult);
 
-    List<Pagamento> resultado = pagamentoService.listar("12345678909", StatusPagamento.PENDENTE_PROCESSAMENTO, null);
+    org.springframework.data.domain.Page<Pagamento> resultado = pagamentoService.listar(
+        "12345678909", StatusPagamento.PENDENTE_PROCESSAMENTO, null, 
+        org.springframework.data.domain.PageRequest.of(0, 10));
 
     assertNotNull(resultado);
-    assertEquals(2, resultado.size());
-    verify(pagamentoRepository, times(1)).findAll(any(Specification.class));
+    assertEquals(2, resultado.getContent().size());
+    verify(pagamentoRepository, times(1)).findAll(any(Specification.class), any(org.springframework.data.domain.Pageable.class));
   }
 
   @Test

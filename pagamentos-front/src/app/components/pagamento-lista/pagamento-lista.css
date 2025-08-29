@@ -1,0 +1,118 @@
+h2 {
+  font-size: 18px;
+  font-weight: 500;
+  margin-bottom: 16px;
+}
+
+.table-header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.table-inputs {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  flex-grow: 1;
+}
+
+.table-inputs > *:first-child {
+  flex-grow: 1;
+  max-width: 600px;
+}
+
+button.novo-pagamento-button {
+  border: 1px solid #1976d2;
+  border-radius: 4px;
+  padding: 0 16px;
+  height: 52px;
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+
+.table-container {
+  border-radius: 8px;
+  overflow: hidden;
+  min-height: 300px;
+}
+
+th.mat-mdc-header-cell,
+td.mat-mdc-cell {
+  padding-left: 24px;
+  padding-right: 24px;
+  text-align: center;
+}
+
+th.mat-mdc-header-cell {
+  font-weight: 500;
+}
+
+tr.mdc-data-table__row:hover {
+  background-color: #f5f5f5;
+}
+
+tr.mdc-data-table__row td.mat-mdc-cell {
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.status-column {
+  text-align: left !important;
+}
+
+.status-pill {
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #fff;
+}
+
+.status-sucesso {
+  background-color: #b7efc7;
+  color: #000;
+}
+
+.status-falha {
+  background-color: #fadcdf;
+  color: #000;
+}
+
+.status-pendente {
+  background-color: #eeeeee;
+  color: #969696;
+}
+
+.action-button {
+  border-radius: 4px !important;
+  font-weight: 400;
+  padding: 0 16px !important;
+  height: 32px !important;
+  line-height: 32px !important;
+  border: 1px solid transparent;
+  margin-right: 8px;
+}
+
+.action-button:disabled {
+  background-color: rgba(0, 0, 0, 0.05) !important;
+  color: rgba(0, 0, 0, 0.3) !important;
+  border-color: transparent !important;
+}
+
+.loading-spinner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 50px;
+}
+
+.mat-mdc-no-data-row td.mat-cell {
+  padding: 48px 0;
+  text-align: center;
+  color: rgba(0, 0, 0, 0.54);
+  font-style: italic;
+}
