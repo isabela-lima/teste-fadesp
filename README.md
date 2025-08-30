@@ -36,12 +36,12 @@ Para executar a aplicação, é necessário ter o **Docker** e o **Docker Compos
 
 **1. Clonar o Repositório**
 ```bash
-git clone <URL_DO_SEU_REPOSITORIO_AQUI>
+git clone https://github.com/isabela-lima/teste-fadesp
 ```
 
 **2. Navegar para a Raiz do Projeto**
 ```bash
-cd fadesp-pagamentos
+cd teste-fadesp
 ```
 
 **3. Subir os Contentores com Docker Compose**
