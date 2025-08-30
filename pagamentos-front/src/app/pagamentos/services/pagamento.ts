@@ -1,9 +1,9 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { environment } from '../../environments/environment';
-import { AtualizarStatusDTO } from '../dto/atualizar-status.dto';
-import { CriarPagamentoDTO } from '../dto/criar-pagamento.dto';
+import { environment } from '../../../environments/environment';
+import { AtualizarStatusDTO } from '../models/atualizar-status.dto';
+import { CriarPagamentoDTO } from '../models/criar-pagamento.dto';
 import { Pagamento } from '../models/pagamento.model';
 
 export interface PaginatedResponse<T> {

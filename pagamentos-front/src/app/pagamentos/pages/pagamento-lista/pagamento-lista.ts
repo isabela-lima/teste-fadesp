@@ -3,7 +3,6 @@ import { MatDialog } from '@angular/material/dialog';
 import { MatPaginator, PageEvent } from '@angular/material/paginator';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatTableDataSource } from '@angular/material/table';
-import { AtualizarStatusDTO } from '../../dto/atualizar-status.dto';
 import { Pagamento, StatusPagamento } from '../../models/pagamento.model';
 
 import { CommonModule } from '@angular/common';
@@ -18,8 +17,9 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSelectModule } from '@angular/material/select';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatTableModule } from '@angular/material/table';
+import { PagamentoComponent } from '../../components/pagamento/pagamento';
+import { AtualizarStatusDTO } from '../../models/atualizar-status.dto';
 import { PagamentoService } from '../../services/pagamento';
-import { PagamentoComponent } from '../pagamento/pagamento';
 
 @Component({
   selector: 'app-pagamento-lista',
@@ -82,7 +82,6 @@ export class PagamentoListaComponent implements OnInit, AfterViewInit {
       cpfCnpj: this.filtroTexto || null,
       status: this.filtroStatus,
     };
-
 
     this.pagamentoService.listarPagamentos(filtros, currentPageIndex, currentPageSize).subscribe({
       next: (response) => {

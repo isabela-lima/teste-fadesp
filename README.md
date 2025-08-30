@@ -1,205 +1,67 @@
-# FADESP Pagamentos - Payment Processing System
+# Desafio Full Stack - Sistema de Pagamentos
 
-A full-stack payment processing system built with Spring Boot, Angular, MySQL, and Apache Kafka.
+Este repositório contém a solução para o desafio de desenvolvimento de uma aplicação web completa para o recebimento e processamento de pagamentos.
 
-## 🏗️ Architecture
+## 📝 Descrição do Projeto
 
-This system consists of:
+A aplicação consiste em uma API REST desenvolvida em Java com Spring Boot e um front-end em Angular. A comunicação entre os serviços é orquestrada utilizando Docker Compose, e a atualização de status de pagamentos é processada de forma assíncrona com Apache Kafka. O objetivo é fornecer uma interface intuitiva para a criação e visualização de pagamentos, com toda a lógica de negócio e persistência de dados a cargo do back-end.
 
-- **Backend API**: Spring Boot application with REST endpoints
-- **Frontend**: Angular application with Material Design
-- **Database**: MySQL for data persistence
-- **Message Queue**: Apache Kafka for asynchronous processing
-- **Containerization**: Docker and Docker Compose for easy deployment
+## ✨ Tecnologias Utilizadas
 
-## 🚀 Quick Start
+O projeto foi construído utilizando as seguintes tecnologias:
 
-### Prerequisites
+**Back-end:**
+* Java 17
+* Spring Boot 3
+* Spring Data JPA
+* Spring for Apache Kafka
+* Maven
+* Banco de Dados MySQL (via Docker)
+* Lombok
+* SpringDoc OpenAPI (Swagger) para documentação da API
 
-- Docker and Docker Compose
-- Java 17+ (for local development)
-- Node.js 20+ (for frontend development)
+**Front-end:**
+* Angular 20
+* TypeScript
+* Angular Material
 
-### Running with Docker Compose
+**Infraestrutura e DevOps:**
+* Docker
+* Docker Compose
+* Nginx (para servir o front-end)
 
-1. Clone the repository:
+## 🚀 Como Executar o Projeto
+
+Para executar a aplicação, é necessário ter o **Docker** e o **Docker Compose** instalados na sua máquina.
+
+**1. Clonar o Repositório**
 ```bash
-git clone <repository-url>
+git clone <URL_DO_SEU_REPOSITORIO_AQUI>
+```
+
+**2. Navegar para a Raiz do Projeto**
+```bash
 cd fadesp-pagamentos
 ```
 
-2. Start all services:
+**3. Subir os Contentores com Docker Compose**
+Execute o seguinte comando na raiz do projeto (onde se encontra o ficheiro `docker-compose.yml`). Este comando irá construir as imagens do front-end e do back-end e iniciar todos os serviços necessários (incluindo a base de dados e o Kafka).
+
 ```bash
 docker-compose up --build
 ```
+O processo pode demorar alguns minutos na primeira execução, pois o Docker precisa de descarregar as imagens base e construir as aplicações.
 
-3. Access the applications:
-   - **Frontend (Angular)**: http://localhost:4200
-   - **Backend API**: http://localhost:8080
-   - **API Documentation**: http://localhost:8080/swagger-ui.html
+## 🌐 Aceder à Aplicação
 
-### Services
+Após os contentores serem iniciados com sucesso, a aplicação estará disponível nos seguintes endereços:
 
-The application starts the following services:
+* **Front-end (Aplicação Principal):**
+    * [http://localhost:4200](http://localhost:4200)
 
-| Service | Port | Description |
-|---------|------|-------------|
-| Frontend | 4200 | Angular application |
-| Backend API | 8080 | Spring Boot REST API |
-| MySQL Database | 3306 | Data persistence |
-| Apache Kafka | 9092 | Message broker |
-| Zookeeper | 2181 | Kafka coordination |
+* **Back-end (Documentação Swagger UI):**
+    * [http://localhost:8080/swagger-ui.html](http://localhost:8080/swagger-ui.html)
 
-## 📋 API Endpoints
+A documentação Swagger permite visualizar e testar todos os endpoints da API diretamente pelo navegador.
 
-### Payments
-
-- `GET /pagamentos` - List all payments
-- `POST /pagamentos` - Create a new payment
-- `PUT /pagamentos/status` - Update payment status
-- `DELETE /pagamentos/{id}` - Deactivate a payment
-- `POST /pagamentos/simular-processamento` - Simulate payment processing
-
-### Request/Response Examples
-
-**Create Payment:**
-```json
-POST /pagamentos
-{
-  "cpfCnpj": "12345678901",
-  "metodoPagamento": "PIX",
-  "valor": 100.50
-}
-```
-
-**Response:**
-```json
-{
-  "id": 1,
-  "idPagamento": null,
-  "cpfCnpj": "12345678901",
-  "metodoPagamento": "PIX",
-  "numeroCartao": null,
-  "valor": 100.50,
-  "status": "PENDENTE_PROCESSAMENTO",
-  "ativo": true
-}
-```
-
-## 🛠️ Development
-
-### Backend (Spring Boot)
-
-Located in `pagamentos-api/`:
-
-- **Java 17**
-- **Spring Boot 3.5.5**
-- **Spring Data JPA**
-- **Spring Kafka**
-- **MySQL Connector**
-
-### Frontend (Angular)
-
-Located in `pagamentos-front/`:
-
-- **Angular 17+**
-- **Angular Material**
-- **TypeScript**
-- **Nginx (for production)**
-
-### Database Schema
-
-**Pagamento Table:**
-- `id` - Primary key
-- `idPagamento` - External payment ID
-- `cpfCnpj` - Customer document
-- `metodoPagamento` - Payment method (PIX, CARTAO_CREDITO, CARTAO_DEBITO, BOLETO)
-- `numeroCartao` - Card number (for card payments)
-- `valor` - Payment amount
-- `status` - Payment status (PENDENTE_PROCESSAMENTO, PROCESSADO_SUCESSO, PROCESSADO_FALHA)
-- `ativo` - Active flag
-
-## 🔧 Configuration
-
-### Environment Variables
-
-The system uses the following environment variables (configured in docker-compose.yml):
-
-**Database:**
-- `SPRING_DATASOURCE_URL`
-- `SPRING_DATASOURCE_USERNAME`
-- `SPRING_DATASOURCE_PASSWORD`
-
-**Kafka:**
-- `KAFKA_BOOTSTRAP_SERVERS`
-
-### Important Configuration Files
-
-- `docker-compose.yml` - Main orchestration file
-- `pagamentos-api/src/main/resources/application.properties` - Spring Boot configuration
-- `pagamentos-front/Dockerfile` - Frontend container build
-- `pagamentos-api/Dockerfile` - Backend container build
-
-## 🐛 Troubleshooting
-
-### Common Issues
-
-1. **Frontend shows nginx welcome page**
-   - This is usually a browser cache issue
-   - Try hard refresh (`Cmd+Shift+R` or `Ctrl+Shift+R`)
-   - Or use an incognito window
-
-2. **500 errors on POST requests**
-   - Check if Kafka is properly connected
-   - Verify `spring.kafka.bootstrap-servers=kafka:29092` in application.properties
-
-3. **Database connection issues**
-   - Ensure MySQL container is running
-   - Check credentials in docker-compose.yml
-
-### Logs
-
-View logs for specific services:
-```bash
-docker-compose logs backend
-docker-compose logs frontend
-docker-compose logs kafka
-docker-compose logs db
-```
-
-## 🚀 Production Deployment
-
-For production deployment:
-
-1. Update environment variables in `docker-compose.yml`
-2. Configure proper database credentials
-3. Set up SSL/TLS certificates
-4. Configure proper Kafka cluster
-5. Set up monitoring and logging
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Test thoroughly
-5. Submit a pull request
-
-## 📝 Notes
-
-- The frontend source files may need to be reconstructed from the working Docker image
-- Kafka topics are created automatically
-- Database schema is managed by Hibernate DDL auto-update
-- The system uses MySQL 8.0 with InnoDB engine
-
-## 🔒 Security Considerations
-
-- Update default database passwords
-- Configure proper authentication for Kafka
-- Implement API rate limiting
-- Add input validation and sanitization
-- Set up proper CORS policies
-
-## 📄 License
-
-[Add your license information here]
+---

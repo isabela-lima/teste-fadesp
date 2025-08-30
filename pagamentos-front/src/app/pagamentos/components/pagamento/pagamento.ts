@@ -11,7 +11,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
-import { CriarPagamentoDTO } from '../../dto/criar-pagamento.dto';
+import { CriarPagamentoDTO } from '../../models/criar-pagamento.dto';
 import { PagamentoService } from '../../services/pagamento';
 
 @Component({
